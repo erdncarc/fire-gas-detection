@@ -1,0 +1,50 @@
+:root {
+  --bg-0: #0a0908;
+  --bg-1: #14110f;
+  --line: rgba(255, 240, 220, 0.08);
+  --line-strong: rgba(255, 240, 220, 0.18);
+
+  --fg: #f5ead8;
+  --fg-dim: #a89a85;
+  --fg-mute: #6b5f4f;
+
+  --safe: #4ade80;
+  --safe-glow: rgba(74, 222, 128, 0.55);
+  --warn: #fbbf24;
+  --warn-glow: rgba(251, 191, 36, 0.6);
+  --danger: #ef4444;
+  --danger-glow: rgba(239, 68, 68, 0.7);
+
+  --font-display: 'Instrument Serif', 'Times New Roman', serif;
+  --font-mono: 'IBM Plex Mono', 'Courier New', monospace;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body, #root {
+  height: 100%;
+}
+
+body {
+  font-family: var(--font-mono);
+  background: var(--bg-0);
+  color: var(--fg);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+}
+
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 9999;
+  opacity: 0.035;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>");
+  mix-blend-mode: overlay;
+}
